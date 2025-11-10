@@ -1,3 +1,7 @@
 package com.r3.developers.mortgage.flows
 
-data class ApproveMortgageFlowArgs()
+import java.util.UUID
+
+// Flow arguments passed via REST
+data class ApproveMortgageFlowArgs(val id: UUID)
+

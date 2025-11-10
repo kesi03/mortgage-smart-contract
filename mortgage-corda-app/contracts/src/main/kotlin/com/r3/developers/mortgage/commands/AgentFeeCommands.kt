@@ -1,4 +1,7 @@
 package com.r3.developers.mortgage.commands
 
-interface AgentFeeCommands {
+import net.corda.v5.ledger.utxo.Command
+
+interface AgentFeeCommands : Command {
+    class Record : AgentFeeCommands
 }

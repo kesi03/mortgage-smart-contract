@@ -1,4 +1,7 @@
 package com.r3.developers.mortgage.commands
 
-interface OwnershipCommands {
+import net.corda.v5.ledger.utxo.Command
+
+interface OwnershipCommands : Command {
+    class Transfer : OwnershipCommands
 }

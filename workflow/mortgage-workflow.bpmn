@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+                  xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+                  id="Definitions_1"
+                  targetNamespace="http://bpmn.io/schema/bpmn">
+
+  <bpmn:process id="MortgageLifecycle" name="Swedish Mortgage Lifecycle" isExecutable="true">
+    <bpmn:startEvent id="StartEvent" name="Start" />
+    
+    <!-- 16 sequential service tasks -->
+    <bpmn:sequenceFlow id="flow_start_validate" sourceRef="StartEvent" targetRef="ValidateCapital" />
+    <bpmn:serviceTask id="ValidateCapital" name="Validate Capital" camunda:type="external" />
+    <bpmn:sequenceFlow id="flow_validate_mortgage" sourceRef="ValidateCapital" targetRef="IssueMortgagePromise" />
+    <bpmn:serviceTask id="IssueMortgagePromise" name="Issue Mortgage Promise" camunda:type="external" />
+    <bpmn:sequenceFlow id="flow_mortgage_intent" sourceRef="IssueMortgagePromise" targetRef="SignIntent" />
+    <bpmn:serviceTask id="SignIntent" name="Sign Intent to Purchase" camunda:type="external" />
+    <bpmn:sequenceFlow id="flow_intent_deposit" sourceRef="SignIntent" targetRef="PayDeposit" />
+    <bpmn:serviceTask id="PayDeposit" name="Pay Deposit" camunda:type="external" />
+    <bpmn:sequenceFlow id="flow_deposit_agent" sourceRef="PayDeposit" targetRef="PayAgentFee" />
+    <bpmn:serviceTask id="PayAgentFee" name="Pay Agent Fee" camunda:type="external" />
+    <bpmn:sequenceFlow id="flow_agent_moving" sourceRef="PayAgentFee" targetRef="BookMovingVan" />
+    <bpmn:serviceTask id="BookMovingVan" name="Book Moving Van" camunda:type="external" />
+    <bpmn:sequenceFlow id="flow_moving_cleaning" sourceRef="BookMovingVan" targetRef="BookCleaningService" />
+    <bpmn:serviceTask id="BookCleaningService" name="Book Cleaning Service" camunda:type="external" />
+    <bpmn:sequenceFlow id="flow_cleaning_payment" sourceRef="BookCleaningService" targetRef="TransferFullPayment" />
+    <bpmn:serviceTask id="TransferFullPayment" name="Transfer Full Payment" camunda:type="external" />
+    <bpmn:sequenceFlow id="flow_payment_settle" sourceRef="TransferFullPayment" targetRef="SettleMortgage" />
+    <bpmn:serviceTask id="SettleMortgage" name="Settle Seller Mortgage" camunda:type="external" />
+    <bpmn:sequenceFlow id="flow_settle_tax" sourceRef="SettleMortgage" targetRef="RecordTaxObligation" />
+    <bpmn:serviceTask id="RecordTaxObligation" name="Record Tax Obligation" camunda:type="external" />
+    <bpmn:sequenceFlow id="flow_tax_ownership" sourceRef="RecordTaxObligation" targetRef="TransferOwnership" />
+    <bpmn:serviceTask id="TransferOwnership" name="Transfer Ownership" camunda:type="external" />
+    <bpmn:sequenceFlow id="flow_ownership_pant" sourceRef="TransferOwnership" targetRef="RegisterPant" />
+    <bpmn:serviceTask id="RegisterPant" name="Register Pant" camunda:type="external" />
+    <bpmn:sequenceFlow id="flow_pant_insurance" sourceRef="RegisterPant" targetRef="ActivateInsurance" />
+    <bpmn:serviceTask id="ActivateInsurance" name="Activate Insurance" camunda:type="external" />
+    <bpmn:sequenceFlow id="flow_insurance_address" sourceRef="ActivateInsurance" targetRef="SubmitAddressChange" />
+    <bpmn:serviceTask id="SubmitAddressChange" name="Submit Address Change" camunda:type="external" />
+    <bpmn:sequenceFlow id="flow_address_electricity" sourceRef="SubmitAddressChange" targetRef="TransferElectricityContract" />
+    <bpmn:serviceTask id="TransferElectricityContract" name="Transfer Electricity Contract" camunda:type="external" />
+    <bpmn:sequenceFlow id="flow_electricity_internet" sourceRef="TransferElectricityContract" targetRef="TransferInternetContract" />
+    <bpmn:serviceTask id="TransferInternetContract" name="Transfer Internet Contract" camunda:type="external" />
+    <bpmn:sequenceFlow id="flow_internet_end" sourceRef="TransferInternetContract" targetRef="EndEvent" />
+    
+    <bpmn:endEvent id="EndEvent" name="End" />
+  </bpmn:process>
+</bpmn:definitions>

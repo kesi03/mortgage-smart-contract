@@ -1,4 +1,7 @@
 package com.r3.developers.mortgage.commands
 
-interface AddressChangeCommands {
+import net.corda.v5.ledger.utxo.Command
+
+interface AddressChangeCommands : Command {
+    class Submit : AddressChangeCommands
 }

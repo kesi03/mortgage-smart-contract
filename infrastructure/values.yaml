@@ -1,0 +1,54 @@
+kafka:
+  bootstrapServers: "PLAINTEXT://kafka:9092"
+
+bootstrap:
+  restApiAdmin:
+    username:
+      value: admin
+    password:
+      value: corda123
+
+  db:
+    databases:
+      - id: default
+        username:
+          value: corda
+        password:
+          value: corda123
+
+databases:
+  - id: default
+    name: corda
+    host: corda-db
+    port: 5432
+    type: postgresql
+
+workers:
+  rest:
+    image:
+      repository: r3corda/corda-rest-gateway
+      tag: 5.3.0
+    replicaCount: 1
+    service:
+      type: LoadBalancer
+      port: 8080
+    ingress:
+      annotations:
+        nginx.ingress.kubernetes.io/rewrite-target: /
+      hosts:
+        - host: corda.local
+          paths:
+            - path: /
+              pathType: Prefix
+
+  db:
+    image:
+      repository: r3corda/corda-db-worker
+      tag: 5.3.0
+    replicaCount: 1
+
+  flow:
+    image:
+      repository: r3corda/corda-runtime
+      tag: 5.3.0
+    replicaCount: 1

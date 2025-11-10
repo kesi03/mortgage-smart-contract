@@ -1,11 +1,14 @@
-package com.r3.developers.mortage.states
+package com.r3.developers.mortgage.states
 
+import com.r3.developers.mortgage.contracts.MortgageContract
 import net.corda.v5.ledger.utxo.BelongsToContract
 import net.corda.v5.ledger.utxo.ContractState
 import java.security.PublicKey
+import java.util.UUID
 
 @BelongsToContract(MortgageContract::class)
-class MortgageState(
+data class MortgageState(
+    val id: UUID,
     val propertyAddress: String,
     val lender: PublicKey,
     val borrower: PublicKey,
@@ -17,11 +20,10 @@ class MortgageState(
     override fun getParticipants(): List<PublicKey> = participants
 
     fun approve(): MortgageState {
-        return MortgageState(propertyAddress, lender, borrower, amount, true, participants)
+        return this.copy(approved = true)
     }
 
     fun transferTo(newBorrower: PublicKey): MortgageState {
-        val newParticipants = listOf(lender, newBorrower)
-        return MortgageState(propertyAddress, lender, newBorrower, amount, approved, newParticipants)
+        return this.copy(borrower = newBorrower, participants = listOf(lender, newBorrower))
     }
 }

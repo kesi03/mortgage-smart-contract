@@ -1,4 +1,7 @@
 package com.r3.developers.mortgage.commands
 
-interface DepositCommands {
+import net.corda.v5.ledger.utxo.Command
+
+interface DepositCommands : Command {
+    class Record : DepositCommands
 }

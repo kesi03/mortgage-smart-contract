@@ -10,6 +10,7 @@ import java.util.UUID
 data class AgentFeeState(
     val id: UUID,
     val propertyId: UUID,
+    val propertyPrice: Int,
     val seller: PublicKey,
     val agent: PublicKey,
     val amount: Int,
